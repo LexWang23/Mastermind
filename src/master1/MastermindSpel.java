@@ -6,14 +6,13 @@ import java.util.Scanner;
 class MastermindSpel {
 
 	public static void main(String[] args) {
-
+		
 		Scanner input = new Scanner(System.in);
 		Random randomKleuren = new Random();
+		Helper mastermind = new Helper();
 		
 //	pin kleuren
-		String[] kleuren = { "rood", "oranje", "geel", "groen", "blauw", "paars" };
-
-		String[] checken = { "zwart", "wit", "leeg" };
+//		String[] kleuren = { "rood", "oranje", "geel", "groen", "blauw", "paars" };
 
 		int zwartePinnen = 0;
 		int wittePinnen = 0;
@@ -22,11 +21,12 @@ class MastermindSpel {
 		boolean gewonnen = false;
 
 //		geheimecode maken
-		String[] geheimeCodes = new String[4];
 		
-		for (int rij = 0; rij <= 3; rij++) {
-		geheimeCodes[rij] = kleuren[randomKleuren.nextInt(6)];
-		}
+		
+		mastermind.geefRandomKleuren(geheimeCodes);
+//		for (int rij = 0; rij <= 3; rij++) {
+//		geheimeCodes[rij] = kleuren[randomKleuren.nextInt(6)];
+//		}
 		
 		System.out.println("de code is:");
 		System.out.println(geheimeCodes[0] + " " + geheimeCodes[1] + " " + geheimeCodes[2] + " " + geheimeCodes[3]);
@@ -41,15 +41,13 @@ class MastermindSpel {
 			
 			System.out.println("poging " + rij + " van de 10");
 
-			Helper pogingen = new Helper();
-			pogingen.geefPogingen(poging);
+			mastermind.geefPogingen(poging);
 
 			zwartePinnen = 0;
 			wittePinnen = 0;
 			
 			// poging vergelijken met de code.
-		Helper pogingPhecken = new Helper();
-		zwartePinnen = pogingPhecken.checkPoging(geheimeCodes, poging);
+		zwartePinnen = mastermind.checkPoging(geheimeCodes, poging);
 
 			// laten zien of je hebt gewonnen of verloren.
 		
